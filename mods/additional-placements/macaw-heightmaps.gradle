@@ -1,0 +1,46 @@
+// Optional entries keep the port usable without Macaw's Roofs / Paths.
+// Only structural blocks: no gutters, awnings, flat paving decorations or paths.
+def roofs = '''
+    acacia acacia_planks andesite bamboo bamboo_mosaic bamboo_planks base birch birch_planks
+    black blackstone bricks cherry cherry_planks cobblestone crimson crimson_planks dark_oak
+    dark_oak_planks dark_prismarine deepslate diorite granite grass gray jungle jungle_planks
+    light_gray mangrove mangrove_planks mud_brick nether_bricks oak oak_planks pale_oak pale_oak_planks
+    poplar poplar_planks prismarine_brick red_nether_bricks red_sandstone sandstone spruce spruce_planks
+    stone stone_bricks thatch warped warped_planks white
+'''.tokenize()
+'black blue brown cyan gray green light_blue light_gray lime magenta orange pink purple red white yellow'.tokenize().each {
+    roofs.addAll([it + '_concrete', it + '_terracotta'])
+}
+def blocks = []
+roofs.each { material ->
+    'roof attic_roof lower_roof upper_lower_roof steep_roof upper_steep_roof top_roof'.tokenize().each {
+        blocks.add("mcwroofs:${material}_${it}".toString())
+    }
+}
+'base black gray light_gray white'.tokenize().each {
+    blocks.add("mcwroofs:${it}_roof_block".toString())
+    blocks.add("mcwroofs:${it}_roof_slab".toString())
+}
+def paths = 'andesite blackstone brick cobbled_deepslate dark_prismarine deepslate diorite granite mossy_stone mud_brick red_sandstone sandstone stone'
+paths.tokenize().each { material ->
+    'crystal_floor flagstone running_bond windmill_weave'.tokenize().each { pattern ->
+        ['', '_slab', '_stairs'].each {
+            blocks.add("mcwpaths:${material}_${pattern}${it}".toString())
+        }
+    }
+}
+blocks.addAll(blocks.findAll { it.endsWith('_stairs') || it.endsWith('_slab') }.collect {
+    'additionalplacements:' + it.replace(':', '.')
+})
+
+def output = layout.buildDirectory.dir('generated/macawHeightmaps')
+def generate = tasks.register('generateMacawHeightmaps') {
+    inputs.property('blocks', blocks)
+    outputs.dir(output)
+    doLast {
+        def file = output.get().file('data/additionalplacements/tags/block/macaw_roof_supports.json').asFile
+        file.parentFile.mkdirs()
+        file.text = groovy.json.JsonOutput.toJson([values: blocks.sort(false).collect { [id: it, required: false] }])
+    }
+}
+sourceSets.main.resources.srcDir(generate)

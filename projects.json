@@ -49,7 +49,7 @@
     "additional-placements": {
       "name": "Additional Placements - Gregstead Port",
       "kind": "mod",
-      "version": "3.0.1.1-gregstead.2",
+      "version": "3.0.1.1-gregstead.3",
       "side": "both",
       "dependencies": [],
       "artifactStem": "additional-placements"

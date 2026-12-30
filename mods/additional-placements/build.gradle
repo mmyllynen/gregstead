@@ -90,3 +90,6 @@ tasks.withType(JavaExec).configureEach { maxHeapSize = '6G' }
 
 // Public artifact identity; internal mod IDs remain unchanged.
 tasks.named('jar', Jar) { archiveFileName = "additional-placements-${project.version}-mc26.3.jar" }
+
+// Minecraft 26.3 uses explicit block tags for precipitation height.
+apply from: 'macaw-heightmaps.gradle'

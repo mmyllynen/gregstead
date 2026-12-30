@@ -1,5 +1,10 @@
 # Changelog
 
+## Additional Placements 3.0.1.1-gregstead.3 (MC 26.3)
+
+- Stop rain and snow from rendering through Macaw’s Roofs and structural Macaw’s Paths blocks, including supported Additional Placements variants.
+- Refresh affected heightmaps as existing chunks load. Players can keep their roofs in place.
+
 ## 1.0.32 / Gregstead 8.0.15
 
 - Preserve miner pending ore queues and batch counts across world reloads (#8).
