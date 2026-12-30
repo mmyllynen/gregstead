@@ -41,6 +41,7 @@ public class RegressionProbe {
    String command=Files.readString(commandFile).strip();Files.delete(commandFile);
    String[] parts=command.split(" ",2);String arg=parts.length>1?parts[1]:"";
    switch(parts[0]){
+    case "wood" -> WoodProbe.run(mc);
     case "machine-client-prepare" -> {var server=mc.getSingleplayerServer();server.execute(()->MachineClientProbe.prepare(server));}
     case "machine-client-verify" -> MachineClientProbe.verify(mc,arg);
     case "shaders" -> MachineClientProbe.shaders(Boolean.parseBoolean(arg));

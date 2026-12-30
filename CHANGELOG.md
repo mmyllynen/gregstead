@@ -1,5 +1,12 @@
 # Changelog
 
+## Gregstead 8.0.17 and Mushroom Dimension 0.1.2 (MC 26.3)
+
+- Craft all six sizes of oak Storage Drawers and oak trim from the 14 Biomes O’ Plenty woods or untreated GregTech rubber wood. Vanilla drawer variants keep their own recipes.
+- Process Biomes O’ Plenty logs and wood with saws and GregTech machines. Outputs retain their species.
+- Use ordinary planks for all 16 Macaw’s chaise colours and wooden slabs for the wooden sled.
+- Mushroom Dimension 0.1.2 is a packaging-only update for GregTech 8.0.17. Both the multiplayer client and server editions retain their previous code and world data definitions.
+
 ## 1.0.32 / Gregstead 8.0.15
 
 - Preserve miner pending ore queues and batch counts across world reloads (#8).

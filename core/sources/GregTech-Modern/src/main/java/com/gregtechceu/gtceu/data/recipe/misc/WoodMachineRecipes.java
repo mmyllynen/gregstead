@@ -41,6 +41,7 @@ public class WoodMachineRecipes {
     public static void init(RecipeOutput provider) {
         registerGTWoodRecipes(provider);
         registerWoodRecipes(provider);
+        ModWoodRecipes.register(provider);
         registerPyrolyseOvenRecipes(provider);
     }
 
@@ -50,7 +51,7 @@ public class WoodMachineRecipes {
     private static List<WoodTypeEntry> getDefaultEntries() {
         if (DEFAULT_ENTRIES == null) {
             final String mcModId = "minecraft";
-            return DEFAULT_ENTRIES = Arrays.asList(
+            DEFAULT_ENTRIES = new ArrayList<>(Arrays.asList(
                     new WoodTypeEntry.Builder(mcModId, "oak")
                             .planks(Items.OAK_PLANKS, "oak_planks")
                             .log(Items.OAK_LOG).removeCharcoalRecipe()
@@ -306,7 +307,9 @@ public class WoodMachineRecipes {
                             .material(TreatedWood)
                             .generateLogToPlankRecipe(false)
                             .registerMaterialInfo(false, true, true, true, true, true, true, true, true, true)
-                            .build());
+                            .build()));
+            ModWoodRecipes.addWoodTypes(DEFAULT_ENTRIES);
+            return DEFAULT_ENTRIES;
         }
         if (CUSTOM_ENTRIES == null) {
             if (GTCEu.Mods.isKubeJSLoaded()) {
@@ -866,7 +869,7 @@ public class WoodMachineRecipes {
                             'B', entry.boat,
                             'S', new MaterialEntry(bolt, Wood),
                             'C', Tags.Items.CHESTS_WOODEN);
-                } else {
+                } else if (!hasChestBoatRecipe || !entry.modid.equals("biomesoplenty")) {
                     VanillaRecipeHelper.addShapelessRecipe(provider, recipeName,
                             new ItemStack(entry.chestBoat),
                             entry.boat, Tags.Items.CHESTS_WOODEN);
@@ -964,6 +967,7 @@ public class WoodMachineRecipes {
     }
 
     public static void hardWoodRecipes(Consumer<Identifier> registry) {
+        ModWoodRecipes.removeOriginals(registry);
         if (ConfigHolder.INSTANCE.recipes.nerfWoodCrafting) {
             registry.accept(Identifier.withDefaultNamespace("stick"));
         }
